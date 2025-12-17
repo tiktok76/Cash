@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Astro Sells - Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Astro Sells</h1>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h2>Receba sua recompensa agora</h2>
+    <p>Processo rápido, simples e 100% online.</p>
+    <button onclick="irParaPagamento()">Continuar</button>
+  </section>
+
+  <section id="pagamento" class="pagamento oculto">
+    <h2>Pagamento via PIX</h2>
+
+    <div class="box">
+      <p class="aviso">
+        Para conseguir o valor desejado, pague uma pequena taxa
+        <strong>100% reembolsada após o saque</strong>.
+      </p>
+
+      <p class="valor">Valor: <strong>R$ 23,99</strong></p>
+
+      <input
+        type="text"
+        id="pixKey"
+        value="39855ecc-25cd-4c9e-9604-6373a5140c36"
+        readonly
+      >
+
+      <button onclick="copiarPix()">Copiar chave PIX</button>
+
+      <p class="instrucao">
+        Após copiar, abra o aplicativo do seu banco, cole a chave PIX,
+        informe o valor <strong>R$ 23,99</strong> e finalize o pagamento.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© Astro Sells</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>function irParaPagamento() {
+document.querySelector('.hero').style.display = 'none';
+document.getElementById('pagamento').classList.remove('oculto');
+}
+
+function copiarPix() {
+const pixInput = document.getElementById('pixKey');
+pixInput.select();
+pixInput.setSelectionRange(0, 99999);
+document.execCommand('copy');
+alert('Chave PIX copiada com sucesso!');
+}
